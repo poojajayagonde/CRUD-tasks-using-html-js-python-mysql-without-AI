@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>People manager | CRUD</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="People manager home">
+        <span class="brand-mark">P</span>
+        <span>People<span class="brand-light">Manager</span></span>
+      </a>
+      <span class="top-note"><span class="status-dot"></span> Single-page REST API</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">SIMPLE CONTACTS</p>
+      <h1>Keep your people organized.</h1>
+      <p class="intro-copy">Create, find, update, and remove records from one simple page.</p>
+    </section>
+
+    <section class="workspace" aria-label="People management">
+      <section class="card form-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">USER DETAILS</p>
+            <h2 id="form-title">Add a person</h2>
+          </div>
+          <span class="step-badge" id="form-badge">01</span>
+        </div>
+        <p class="card-copy">Fill in the details below to add a new record.</p>
+
+        <form id="user-form">
+          <label for="firstname">First name</label>
+          <input id="firstname" name="firstname" type="text" maxlength="100" placeholder="e.g. Jamie" autocomplete="given-name" required>
+
+          <label for="lastName">Last name</label>
+          <input id="lastName" name="lastName" type="text" maxlength="100" placeholder="e.g. Parker" autocomplete="family-name" required>
+
+          <label for="emailId">Email address</label>
+          <input id="emailId" name="emailId" type="email" maxlength="255" placeholder="jamie@example.com" autocomplete="email" required>
+
+          <label for="password">Password <span id="password-hint" class="label-hint">Required</span></label>
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a password">
+
+          <p class="form-note" id="password-note">Passwords are stored securely as hashes.</p>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" id="submit-button">Add person <span aria-hidden="true">→</span></button>
+            <button class="button button-quiet" type="button" id="cancel-button" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-heading">
+          <div>
+            <p class="eyebrow">YOUR DIRECTORY</p>
+            <h2>People <span id="user-count" class="count-badge">0</span></h2>
+          </div>
+          <button class="button button-refresh" type="button" id="refresh-button" aria-label="Refresh people list" title="Refresh">↻</button>
+        </div>
+        <label class="search-box" for="search-input">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search by name or email" autocomplete="off">
+        </label>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>PERSON</th><th>EMAIL ADDRESS</th><th class="actions-heading">ACTIONS</th></tr>
+            </thead>
+            <tbody id="user-list"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">◎</span>
+            <strong>No people yet</strong>
+            <span>Add your first person using the form.</span>
+          </div>
+          <div id="no-results" class="empty-state" hidden>
+            <strong>No matches</strong>
+            <span>Try a different name or email.</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer>One page. Four simple operations. Your data stays in your MySQL database.</footer>
+  </main>
+</body>
+</html>
